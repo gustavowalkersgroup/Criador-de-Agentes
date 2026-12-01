@@ -10,6 +10,7 @@
 | 6 | Preço divergente entre a resposta da equipe e o site | Preço humano vs tabela | Preço sempre do MCP, "a partir de" |
 | 7 | Promoção vencida citada | Prompt com campanha fixa | Variável `campanha_ativa` (não por padrão) |
 | 8 | Resposta pública muito repetitiva | Mesmas expressões ("né", "bom gosto") | Regra de variar; sem repetir em respostas seguidas |
+| 9 | Classificador de DM (cliente Uzzeluí) passou a escrever texto público (`"messages"` com agradecimento) e a IA disse que não existia variável de post id | Edição feita sem carregar esta skill: o editor não sabia da regra "messages sempre []" nem de `{{last_post_id}}` | Carregar `nextags-prompt-instagram` SEMPRE antes de tocar no Classificador de DM, mesmo em ajuste pontual de cliente já existente |
 
 ## Padrão de respostas da equipe (para calibrar tom em novos clientes)
 - Inicia com `@usuario`, 1 linha, informal e afetuosa, 1 a 2 emojis.
