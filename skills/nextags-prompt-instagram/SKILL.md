@@ -1,11 +1,16 @@
 ---
 name: nextags-prompt-instagram
-description: "Monta a automação de COMENTÁRIOS do Instagram na NexTags para um cliente: resposta pública por IA + decisão automática de chamar no direct (classificador CHAMAR/NAO) + abertura do atendimento pela IA de vendas com resumo e preço real via MCP. Gera os 3 prompts (Prompt INSTAGRAM, Classificação DM, mini prompt do fluxo), o desenho do fluxo e o checklist de testes, a partir do briefing e do site. Use quando o usuário disser 'automatizar comentários do instagram', 'responder comentário público', 'chamar no direct pelo comentário', 'prompt instagram nextags', 'classificador de DM', 'resposta privada ao comentário', 'replicar o fluxo de comentários do Instagram'. Padrão validado em produção em um e-commerce de acessórios pet (05/10/2026). NÃO cobre o prompt de vendas/SAC do direct (use nextags-prompt-creator) nem o MCP (use nextags-mcp-builder)."
+description: "Cria OU REVISA/AJUSTA a automação de COMENTÁRIOS do Instagram na NexTags (cliente novo ou já existente): resposta pública por IA + decisão automática de chamar no direct (classificador CHAMAR/NAO, também chamado de 'decisão de DM' ou 'decisão - DM') + abertura do atendimento pela IA de vendas com resumo e preço real via MCP. Gera ou corrige os 3 prompts (Prompt INSTAGRAM, Classificação DM, mini prompt do fluxo), o desenho do fluxo e o checklist de testes. Use SEMPRE que for mexer em qualquer um desses 3 prompts de um cliente, criar do zero ou só ajustar um existente. Use quando o usuário disser 'automatizar comentários do instagram', 'responder comentário público', 'chamar no direct pelo comentário', 'prompt instagram nextags', 'classificador de DM', 'decisão de DM', 'decisão - DM', 'ajustar o decisor de DM', 'não chamar na DM', 'resposta privada ao comentário', 'replicar o fluxo de comentários do Instagram'. Padrão validado em produção em um e-commerce de acessórios pet (05/10/2026). NÃO cobre o prompt de vendas/SAC do direct (use nextags-prompt-creator) nem o MCP (use nextags-mcp-builder)."
 ---
 
-# NexTags Prompt Instagram
+# NexTags Prompt Instagram (a.k.a. "Decisão de DM")
 
-Replica a automação de comentários validada em um e-commerce de acessórios pet. Três prompts, um fluxo, um MCP.
+Replica ou ajusta a automação de comentários validada em um e-commerce de acessórios pet. Três prompts, um fluxo, um MCP. Carregue esta skill SEMPRE que for tocar no Classificador de DM, no agente de resposta pública do Instagram ou no mini prompt de abertura — de um cliente novo ou de um já existente.
+
+## Regra crítica #0 (o erro mais comum)
+O agente **Classificação DM** (classificador) `"messages"` é **SEMPRE `[]`**. Ele NUNCA escreve texto pro cliente, nem público nem no Direct — só `set_field_value` e `send_flow`. Quem escreve o texto público é o OUTRO agente, **Prompt INSTAGRAM** (resposta pública). Antes de editar qualquer um dos dois, confirme qual dos dois é: se o pedido for sobre decisão CHAMAR/NAO, é o classificador (sem texto); se for sobre o que a marca responde no post, é o de resposta pública.
+
+Regra de escopo por post: a variável `{{last_post_id}}` existe (ver `references/arquitetura.md`, seção 8) — use-a para regras que valem só para um post específico. Não assuma que não existe campo de post id sem checar essa referência primeiro.
 
 ## Arquitetura (resumo, detalhe em `references/arquitetura.md`)
 
@@ -44,6 +49,7 @@ Regras de ouro aprendidas (obrigatórias):
 - `prompt-instagram-classificador-dm.md`
 - `mini-prompt-fluxo-abertura.md`
 - Relatório curto: o que foi assumido, o que falta confirmar com o cliente.
+- Em ajuste de cliente já existente: só o diff do(s) prompt(s) tocado(s), sem recriar os outros.
 
 ## Fontes oficiais da NexTags
 

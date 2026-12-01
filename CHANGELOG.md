@@ -5,6 +5,16 @@ Todas as mudanças notáveis das **NexTags Tools** são documentadas aqui.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.16.2] - 2026-12-01
+
+Reforço na skill `nextags-prompt-instagram` (Classificação DM / "decisão de DM"): um ajuste feito num cliente já existente sem carregar a skill fez o classificador escrever texto público, o que a arquitetura proíbe.
+
+### Corrigido
+
+- `SKILL.md`: descrição e triggers passam a cobrir também ajuste em cliente já existente (não só criar do zero), com sinônimos "decisão de DM" e "decisão - DM". Regra crítica adicionada no topo: o agente Classificação DM tem `"messages"` sempre `[]` — quem escreve texto público é o outro agente (Prompt INSTAGRAM).
+- `references/arquitetura.md`: `{{last_post_id}}` e `{{last_comment_id}}` removidos da lista de variáveis confirmadas — não aparecem na doc oficial de campos do sistema; ficou a instrução de checar no editor do agente antes de usar, com alternativa (regra geral por tipo de comentário) quando não existir campo de post.
+- `references/licoes.md`: lição nº 9 com o incidente.
+
 ## [1.16.1] - 2026-11-23
 
 Correção na skill `nextags-artes-whatsapp`: a arte é o anexo fixo enviado igual a todos os clientes e não pode ter dados de uma pessoa.

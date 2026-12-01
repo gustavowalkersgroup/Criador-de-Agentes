@@ -53,5 +53,7 @@ Reclamação: empatia, sem defender a marca nem prometer solução; `prioridade_
 - Antes de a pessoa responder, o Instagram permite só 1 mensagem automática: no Fluxo, a primeira etapa precisa ter só 1 mensagem.
 
 ## 8. Variáveis NexTags usadas
-`{{ig_user_name}}`, `{{username}}`, `{{first_name}}`, `{{last_fb_comment}}`, `{{last_commented_post_text}}`, `{{last_post_id}}`, `{{last_comment_id}}`, `{{decisao_dm}}`, `{{resumo_atendimento}}`, `{{resposta_ia}}`.
+`{{ig_user_name}}`, `{{username}}`, `{{first_name}}`, `{{last_fb_comment}}`, `{{last_commented_post_text}}`, `{{decisao_dm}}`, `{{resumo_atendimento}}`, `{{resposta_ia}}` — confirmadas na doc oficial (`help.nextags.com.br/tutoriais/fluxos/campos-do-sistema/`) ou usadas no caso de referência.
+
+`{{last_post_id}}` e `{{last_comment_id}}` (pra regra que vale só pra um post específico): **NÃO aparecem** na lista oficial de "Campos do sistema" (24/10/2026). Antes de usar: abrir o editor do agente/fluho no AI Hub do cliente e checar no ícone `</>` (lista de variáveis) se existe algo equivalente (ex.: `last_post_id`, `post_id`). Se não existir, a única forma de identificar o post é pela legenda (`{{last_commented_post_text}}`), que não é confiável pra regra exata — nesse caso, avisar o cliente que não dá pra travar por post e sugerir regra geral (por tipo de comentário) em vez de por post id.
 Se alguma não resolver no gatilho, o prompt trata como ausente (nunca inventa).
